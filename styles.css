@@ -1,5 +1,5 @@
 /* ==========================================================
-   After hours at the chai counter
+   Late night in Seattle
    ========================================================== */
 :root {
   --slate: #14202B;
@@ -67,13 +67,8 @@ button { font: inherit; color: inherit; }
 
 /* neon sign */
 .neon text { font-family: var(--serif); fill: #3b2128; transition: fill .15s, opacity .25s; }
-.neon-open text { opacity: 0; }
-.sign-open .neon-open text { opacity: 1; }
-.sign-open .neon-closed text { opacity: 0; }
 .neon .small { font-family: var(--body); font-weight: 700; }
-.sign-lit .neon-closed text { fill: var(--neon); filter: url(#f-neon); animation: neonOn 1s steps(1, end); }
-.sign-open .neon-closed text { fill: #3b2128; filter: none; animation: none; }
-.sign-open .neon-open text { fill: var(--neon); filter: url(#f-neon); animation: neonOn .8s steps(1, end); }
+.sign-lit .neon text { fill: var(--neon); filter: url(#f-neon); animation: neonOn 1s steps(1, end); }
 @keyframes neonOn { 0% { opacity: .2 } 15% { opacity: 1 } 25% { opacity: .3 } 40% { opacity: 1 } 55% { opacity: .5 } 70%, 100% { opacity: 1 } }
 
 /* lighting */
@@ -88,15 +83,15 @@ button { font: inherit; color: inherit; }
 .lamp-cone { opacity: .75; mix-blend-mode: screen; }
 #warmth { opacity: .3; mix-blend-mode: screen; }
 #vignette { opacity: .95; }
-.sign-open .lampglow { opacity: 1.0; }
-.sign-open .lamp-cone { opacity: 1; }
-.sign-open #warmth { opacity: 1; }
-.sign-open #vignette { opacity: .55; }
-.sign-open .stoveglow { opacity: 1; }
+.sign-lit .lampglow { opacity: 1.0; }
+.sign-lit .lamp-cone { opacity: 1; }
+.sign-lit #warmth { opacity: 1; }
+.sign-lit #vignette { opacity: .55; }
+.sign-lit .stoveglow { opacity: 1; }
 .stoveglow { opacity: .7; }
 .bulb { fill: var(--amber); }
 .bulb-halo { fill: var(--amber); opacity: .18; }
-.sign-open .bulb-halo { opacity: .32; }
+.sign-lit .bulb-halo { opacity: .32; }
 .beacon { animation: blink 2.4s steps(1) infinite; }
 @keyframes blink { 0%, 60% { opacity: 1 } 61%, 100% { opacity: .15 } }
 .flame { animation: flicker 1.8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
@@ -125,9 +120,9 @@ button { font: inherit; color: inherit; }
 .puff.small { stroke-width: 5; }
 .puff.extra { display: none; }
 .steam-on .puff { animation: rise 5s ease-in-out var(--d, 0s) infinite; }
-.sign-open .puff { stroke-width: 13; animation-duration: 3.8s; }
-.sign-open .puff.small { stroke-width: 7; }
-.sign-open .puff.extra { display: inline; }
+.sign-lit .puff { stroke-width: 13; animation-duration: 3.8s; }
+.sign-lit .puff.small { stroke-width: 7; }
+.sign-lit .puff.extra { display: inline; }
 @keyframes rise {
   0% { opacity: 0; transform: translateY(18px) scale(.8, .9); }
   25% { opacity: .6; }
@@ -160,7 +155,7 @@ button { font: inherit; color: inherit; }
 .ticket {
   background: var(--ticket) var(--noise); color: var(--ink);
   font-family: var(--mono); font-size: clamp(12px, .95vw, 14px); line-height: 1.45;
-  padding: 20px 20px 28px;
+  padding: 18px 20px 16px;
   border-radius: 2px;
 }
 .ticket p, .ticket ul, .ticket h1 { margin: 0; }
@@ -171,6 +166,14 @@ button { font: inherit; color: inherit; }
 .t-items li { display: grid; grid-template-columns: 2.2em 1fr; }
 .t-loc { margin-top: .3em !important; }
 .t-foot { font-weight: 700; }
+
+/* shortcuts under the card */
+.t-tabs { display: flex; gap: 6px; margin-top: 7px; }
+.t-tabs a {
+  flex: 1; text-align: center; white-space: nowrap; padding: 5px 6px; border-radius: 2px;
+  background: var(--amber); color: var(--slate); font-weight: 700; font-size: 14px; text-decoration: none;
+}
+.t-tabs a:hover { background: #f7c97f; }
 
 /* quiet controls */
 .controls { position: absolute; z-index: 3; top: clamp(14px, 2.4vw, 30px); right: clamp(14px, 2.4vw, 30px); display: flex; gap: 8px; }
@@ -232,6 +235,7 @@ a.is-placeholder { opacity: .55; text-decoration-style: dashed; cursor: not-allo
 .grab { display: none; }
 .panel-body { padding: 4px clamp(26px, 4vw, 44px) 56px clamp(32px, 4.5vw, 52px); }
 
+.sheet { scroll-margin-top: 120px; } /* deep links open at the top of the panel */
 .sheet h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 38px); line-height: 1.1; margin: .1em 0 .7em; }
 .sheet h2:focus { outline: none; }
 .eyebrow { font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--amber); margin: 0; font-weight: 700; }
@@ -257,6 +261,32 @@ a.is-placeholder { opacity: .55; text-decoration-style: dashed; cursor: not-allo
 .aside-note { font-size: 15px; border-left: 3px solid var(--pine); padding-left: 12px; }
 .links { display: flex; flex-wrap: wrap; gap: 18px; margin: 0 !important; }
 .links a { font-weight: 700; }
+
+/* case study */
+.panel[data-wide] { width: min(780px, 96vw); }
+.hero-shot { display: block; margin: 0 0 14px; }
+.hero-shot img, .shots img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid rgba(233, 228, 218, .25); }
+.hero-shot:hover img, .shots a:hover img { border-color: var(--amber); }
+.shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-color: var(--chai) transparent; }
+.shots figure { flex: 0 0 88%; margin: 0; scroll-snap-align: start; }
+.shots figcaption { font-size: 15px; margin-top: 8px; }
+.shots-hint { color: var(--muted); font-size: 14px; margin-top: 4px !important; }
+.arch { max-width: 520px; }
+.a-box { border: 1.5px solid rgba(242, 180, 90, .5); background: rgba(242, 180, 90, .06); border-radius: 4px; padding: 12px 16px; }
+.a-box > span { display: block; color: var(--muted); font-size: 15px; }
+.a-api ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.a-api li { background: rgba(233, 228, 218, .07); border-radius: 3px; padding: 6px 12px; font-size: 15px; }
+.a-arrow { margin: 0 !important; padding: 8px 0 8px 40px; font-size: 14px; color: var(--muted); position: relative; }
+.a-arrow::before { content: "↓"; position: absolute; left: 16px; color: var(--amber); font-size: 18px; line-height: 1.2; }
+.a-side { margin: 14px 0 0 !important; font-size: 15px; border-left: 3px solid var(--pine); padding-left: 12px; }
+.steps { padding-left: 1.3em; margin: 0 0 1em; }
+.steps li { margin: .45em 0; }
+.steps li::marker { color: var(--amber); font-weight: 700; }
+.decisions { margin: 0; }
+.decisions div { padding: 12px 0; border-top: 1.5px dashed rgba(233, 228, 218, .2); }
+.decisions dt { font-weight: 700; }
+.decisions dd { margin: .2em 0 0; }
+.c-when { font-weight: 400; opacity: .75; font-size: .88em; white-space: nowrap; }
 
 /* 30-second version */
 .tldr-status {
@@ -284,13 +314,13 @@ a.is-placeholder { opacity: .55; text-decoration-style: dashed; cursor: not-allo
 
 /* experience ledger */
 .ledger { list-style: none; padding: 0; margin: 0; }
-.ledger li { padding: 14px 0; border-bottom: 1.5px dashed rgba(233, 228, 218, .2); }
-.ledger li:first-child { border-top: 1.5px dashed rgba(233, 228, 218, .2); }
+.ledger > li { padding: 14px 0; border-bottom: 1.5px dashed rgba(233, 228, 218, .2); }
+.ledger > li:first-child { border-top: 1.5px dashed rgba(233, 228, 218, .2); }
 .l-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .l-top strong { font-size: 1.05em; }
 .l-when { font-size: 14px; color: var(--chai); font-weight: 700; white-space: nowrap; }
 .l-org { color: var(--text); opacity: .85; margin: .15em 0 .2em !important; font-style: italic; }
-.ledger li p:last-child { margin-bottom: 0; }
+.ledger > li p:last-child { margin-bottom: 0; }
 
 /* education frames */
 .frames { display: grid; gap: 14px; }
@@ -415,24 +445,6 @@ a.is-placeholder { opacity: .55; text-decoration-style: dashed; cursor: not-allo
 .copy-btn:hover { background: rgba(242, 180, 90, .1); }
 .copy-status { font-size: 14px; color: var(--pine); }
 
-/* ---------- Open-to-work note ---------- */
-.open-note {
-  position: fixed; z-index: 40; left: clamp(14px, 3vw, 32px); bottom: clamp(14px, 3vw, 32px);
-  width: min(320px, calc(100vw - 28px));
-  background: var(--ticket) var(--noise); color: var(--ink);
-  padding: 18px 20px 16px; border-radius: 2px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
-  transform: translateY(calc(100% + 60px)) rotate(-2deg); visibility: hidden;
-  transition: transform .55s cubic-bezier(.2, .9, .25, 1.15), visibility 0s linear .55s;
-}
-.open-note.show { transform: rotate(-1.5deg); visibility: visible; transition: transform .55s cubic-bezier(.2, .9, .25, 1.15); }
-.open-note::before { content: ""; position: absolute; top: -10px; left: 30px; width: 70px; height: 20px; background: rgba(255, 94, 108, .35); transform: rotate(-4deg); }
-.open-note p { margin: 0 0 .5em; }
-.note-title { font-family: var(--serif); font-size: 22px; }
-.note-links { display: flex; gap: 18px; margin: .7em 0 0 !important; }
-.note-links a { color: #8a4b1c; font-weight: 700; }
-.note-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--ink); cursor: pointer; font-size: 16px; padding: 4px 6px; }
-
 /* ---------- Touch: show labels so people know what's clickable ---------- */
 @media (hover: none) {
   .hs-label { opacity: .92; transform: none; font-size: 24px; }
@@ -443,7 +455,8 @@ a.is-placeholder { opacity: .55; text-decoration-style: dashed; cursor: not-allo
 @media (max-width: 900px) {
   .scene-wrap { display: flex; flex-direction: column; }
   .ticket-wrap { position: relative; top: auto; left: auto; width: auto; max-width: 360px; margin: 22px 20px 14px; transform: rotate(-1deg); }
-  .ticket { font-size: 12.5px; padding: 16px 16px 22px; }
+  .ticket { font-size: 12.5px; padding: 16px 16px 14px; }
+  .t-tabs a { padding: 11px 6px; }
   .controls { position: absolute; top: auto; bottom: 14px; right: 14px; z-index: 4; }
   .scene {
     height: 66vh; height: 66svh; min-height: 380px; max-height: 620px;
@@ -483,7 +496,7 @@ a.is-placeholder { opacity: .55; text-decoration-style: dashed; cursor: not-allo
   .rain line, .drip { display: none; }
   .puff, .steam-on .puff { animation: none !important; opacity: .18; }
   .puff.extra { display: none !important; }
-  .sign-open .puff { opacity: .3; }
+  .sign-lit .puff { opacity: .3; }
   .beacon, .flame, .colon { animation: none !important; }
   .car, .sweep { display: none; }
 }

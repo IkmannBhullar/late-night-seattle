@@ -1,6 +1,6 @@
 /* ==========================================================
    CONFIG: every link on the site lives here.
-   Anything still wrapped in [BRACKETS] shows as a dimmed placeholder.
+   Anything still wrapped in [BRACKETS] is hidden until you fill it in.
    ========================================================== */
 const CONFIG = {
   email: "Ikmannb12@gmail.com",
@@ -9,10 +9,11 @@ const CONFIG = {
   resume: "Ikmann_Bhullar_Resume.pdf",
   projects: {
     clinicrecall: { demo: "https://clinicrecall-2-web.vercel.app", code: "https://github.com/IkmannBhullar/clinicrecall-2" },
-    permitflow:   { demo: "[LINK]", code: "[LINK]" },
+    permitflow:   { demo: "[LINK]", code: "[LINK]", code2: "https://github.com/IkmannBhullar/permitflow" },
     swapspot:     { demo: "[LINK]", code: "[LINK]" },
-    litemusic:    { demo: "[LINK]", code: "[LINK]" },
-    greenbite:    { demo: "[LINK]", code: "[LINK]" },
+    litemusic:    { demo: "[LINK]", code: "https://github.com/IkmannBhullar/Lite-Music" },
+    greenbite:    { demo: "https://greenbite0.netlify.app/", code: "[LINK]" },
+    summit:       { code: "https://github.com/IkmannBhullar/summit" },
   },
 };
 
@@ -141,7 +142,7 @@ const CONFIG = {
       h.addEventListener("blur", off);
 
       if (h.getAttribute("role") === "button") {
-        const activate = () => (h.id === "hs-sign" ? toggleSign() : openPanel(h.dataset.panel, h));
+        const activate = () => openPanel(h.dataset.panel, h);
         h.addEventListener("click", activate);
         h.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
@@ -160,9 +161,11 @@ const CONFIG = {
   function openPanel(id, trigger) {
     const sec = document.getElementById(id);
     if (!sec || !sec.classList.contains("sheet")) return;
-    lastTrigger = trigger || document.activeElement;
+    // when one panel opens another, still return focus to whatever opened the first
+    if (!root.classList.contains("is-open")) lastTrigger = trigger || document.activeElement;
     $$(".sheet", panel).forEach((s) => (s.hidden = s !== sec));
     panel.dataset.style = sec.dataset.style || "paper";
+    panel.toggleAttribute("data-wide", sec.hasAttribute("data-wide"));
     const h2 = sec.querySelector("h2");
     panel.setAttribute("aria-labelledby", h2.id);
     root.classList.add("is-open");
@@ -194,8 +197,7 @@ const CONFIG = {
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (root.classList.contains("is-open")) closePanel();
-        else if (note.classList.contains("show")) hideNote();
+        closePanel();
         return;
       }
       if (e.key === "Tab" && root.classList.contains("is-open")) trapFocus(e);
@@ -214,29 +216,6 @@ const CONFIG = {
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-
-  /* ---------- the neon sign: CLOSED <-> OPEN TO WORK ---------- */
-  const sign = $("#hs-sign");
-  const note = $("#open-note");
-
-  function toggleSign(force) {
-    const open = typeof force === "boolean" ? force : !body.classList.contains("sign-open");
-    body.classList.toggle("sign-open", open);
-    body.classList.add("sign-lit");
-    sign.setAttribute("aria-pressed", String(open));
-    sign.setAttribute("aria-label", open ? "Neon sign: Open to work. Flip it back to Closed." : "Neon sign: currently Closed. Flip it to Open to work.");
-    sign.dataset.label = open ? "flip it back" : "flip the sign";
-    const lab = $(`.hs-label[data-for="hs-sign"]`);
-    if (lab) lab.textContent = sign.dataset.label;
-    open ? showNote() : hideNote();
-  }
-  function showNote() { note.classList.add("show"); }
-  function hideNote() { note.classList.remove("show"); }
-
-  function setupSign() {
-    $(".note-x", note).addEventListener("click", hideNote);
-    $$("[data-flip]").forEach((b) => b.addEventListener("click", () => { closePanel(); toggleSign(true); }));
   }
 
   /* ---------- rain toggle ---------- */
@@ -362,7 +341,6 @@ const CONFIG = {
   wireLinks();
   buildScenery();
   setupPanels();
-  setupSign();
   setupRain();
   setupCopy();
   setupBoard();

@@ -43,9 +43,14 @@
         </ul>
         <p class="t-loc">Seattle, WA</p>
         <hr class="dash">
-        <p class="t-foot">Pull up a chair. Everything in here is clickable.</p>
+        <p class="t-foot">Pull up a chair. Click around.</p>
         <p class="t-quick"><a href="#tldr" data-open="tldr">In a hurry? Read the 30-second version →</a></p>
       </div>
+      <nav class="t-tabs" aria-label="Shortcuts">
+        <a href="#projects" data-open="projects">Projects</a>
+        <a data-link="resume">Résumé ↗</a>
+        <a href="#contact" data-open="contact">Contact</a>
+      </nav>
     </div>
 
     <div class="controls">
@@ -282,14 +287,13 @@
         </g>
 
         <!-- ============ NEON SIGN (signature) ============ -->
-        <g class="hotspot" id="hs-sign" role="button" tabindex="0" aria-pressed="false" aria-label="Neon sign: currently Closed. Flip it to Open to work." data-label="flip the sign" data-label-pos="below">
+        <g class="hotspot" id="hs-sign" data-panel="tldr" role="button" tabindex="0" aria-label="Neon sign: Open to work. Read the 30-second version" data-label="hire me" data-label-pos="below">
           <rect class="hit" x="428" y="100" width="264" height="144" fill="transparent"/>
           <g class="art">
             <path d="M452 100V138M668 100V138" stroke="#4a4a4a" stroke-width="2" stroke-dasharray="4 3"/>
             <rect x="432" y="136" width="256" height="104" rx="12" fill="#120d10" stroke="#2c1d22" stroke-width="3"/>
           </g>
-          <g class="neon neon-closed"><text x="560" y="206" text-anchor="middle" font-size="46" letter-spacing="4">CLOSED</text></g>
-          <g class="neon neon-open">
+          <g class="neon">
             <text x="560" y="188" text-anchor="middle" font-size="42" letter-spacing="6">OPEN</text>
             <text x="560" y="224" text-anchor="middle" font-size="19" letter-spacing="8" class="small">TO WORK</text>
           </g>
@@ -440,12 +444,26 @@
           <path d="M1120 614c14 70-30 120 6 210" stroke="#0d1115" stroke-width="3" fill="none"/>
           <rect x="1350" y="612" width="210" height="262" fill="#3b2a1e"/>
           <g fill="#33241a" stroke="#271b13" stroke-width="3">
-            <rect x="1364" y="626" width="182" height="72" rx="3"/><rect x="1364" y="708" width="182" height="72" rx="3"/><rect x="1364" y="790" width="182" height="72" rx="3"/>
+            <rect x="1364" y="708" width="182" height="72" rx="3"/><rect x="1364" y="790" width="182" height="72" rx="3"/>
           </g>
-          <g fill="#b8925a"><rect x="1440" y="656" width="30" height="7" rx="3"/><rect x="1440" y="738" width="30" height="7" rx="3"/><rect x="1440" y="820" width="30" height="7" rx="3"/></g>
+          <g fill="#b8925a"><rect x="1440" y="738" width="30" height="7" rx="3"/><rect x="1440" y="820" width="30" height="7" rx="3"/></g>
           <rect x="620" y="594" width="960" height="20" rx="3" fill="url(#g-ctop)"/>
           <rect x="620" y="594" width="960" height="3" fill="#a9825a" opacity=".7"/>
         </g>
+
+        <!-- ============ OPEN DRAWER -> RESUME (a real link) ============ -->
+        <a class="hotspot" id="hs-resume" data-link="resume" data-label="résumé ↗" data-label-pos="below" aria-label="Open desk drawer with a résumé inside: Résumé PDF (opens in a new tab)">
+          <rect class="hit" x="1350" y="616" width="210" height="94" fill="transparent"/>
+          <g class="art">
+            <rect x="1364" y="620" width="182" height="40" rx="2" fill="#0e0906"/>
+            <rect x="1398" y="621" width="124" height="40" fill="#cfc4ad" transform="rotate(1.6 1460 640)"/>
+            <rect x="1390" y="619" width="124" height="42" fill="#F3EDE1" transform="rotate(-1.4 1452 640)"/>
+            <text x="1452" y="637" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="17" letter-spacing="2" fill="#2a2420" transform="rotate(-1.4 1452 640)">RÉSUMÉ</text>
+            <rect x="1354" y="645" width="202" height="62" rx="4" fill="#4a3424" stroke="#271b13" stroke-width="3"/>
+            <path d="M1358 648H1552" stroke="#6a4a33" stroke-width="2"/>
+            <rect x="1438" y="673" width="34" height="8" rx="4" fill="#b8925a"/>
+          </g>
+        </a>
 
         <!-- desk lamp (decor) -->
         <g id="desklamp" pointer-events="none">
@@ -571,7 +589,7 @@
         </g>
         <g id="labels" pointer-events="none" aria-hidden="true"></g>
       </svg>
-      <p class="swipe-hint" aria-hidden="true">← swipe to look around →</p>
+      <p class="swipe-hint" aria-hidden="true">← swipe →</p>
     </div>
   </header>
 
@@ -590,7 +608,7 @@
         <li><a href="#offclock" data-open="offclock"><span class="m-name">Off the clock</span><span class="m-dots" aria-hidden="true"></span><span class="m-obj">the gym bag</span></a></li>
         <li><a href="#contact" data-open="contact"><span class="m-name">Contact</span><span class="m-dots" aria-hidden="true"></span><span class="m-obj">the letters</span></a></li>
         <li><a data-link="github"><span class="m-name">GitHub ↗</span><span class="m-dots" aria-hidden="true"></span><span class="m-obj">the sticker</span></a></li>
-        <li data-ph-scope><a data-link="resume"><span class="m-name">Résumé ↗</span><span class="m-dots" aria-hidden="true"></span><span class="m-obj">in the drawer</span></a></li>
+        <li data-ph-scope><a data-link="resume"><span class="m-name">Résumé ↗</span><span class="m-dots" aria-hidden="true"></span><span class="m-obj">the desk drawer</span></a></li>
       </ol>
     </div>
   </main>
@@ -618,6 +636,7 @@
         <article class="proj featured">
           <span class="stamp">house special</span>
           <h3>ClinicRecall</h3>
+          <a class="hero-shot" href="#clinicrecall" data-open="clinicrecall"><img src="shots/clinicrecall-dashboard.jpg" width="1280" height="640" loading="lazy" alt="ClinicRecall dashboard: 55 patients, 8 overdue, 22 reminders sent this month"></a>
           <p>Patient-recall SaaS for medical practices. Import patients by CSV, catch who's overdue, send reminder emails, track visits, and let the next due date recalculate itself.</p>
           <ul class="notes">
             <li>Multi-tenant isolation at the repository layer, backed by Postgres row-level security</li>
@@ -626,7 +645,7 @@
             <li>Synthetic data only; intentionally labeled <em>not</em> HIPAA compliant</li>
           </ul>
           <p class="stack">Python 3.12 · FastAPI · SQLAlchemy · Alembic · Next.js 15 · React 19 · TypeScript · Tailwind v4 · PostgreSQL 17 · Supabase Auth</p>
-          <p class="links"><a data-link="projects.clinicrecall.demo">Live demo ↗</a><a data-link="projects.clinicrecall.code">Code ↗</a></p>
+          <p class="links"><a href="#clinicrecall" data-open="clinicrecall">How I built it →</a><a data-link="projects.clinicrecall.demo">Live demo ↗</a><a data-link="projects.clinicrecall.code">Code ↗</a></p>
         </article>
 
         <article class="proj">
@@ -634,7 +653,7 @@
           <p>Permit and compliance manager for contractors, built as my WGU capstone. Projects, permits, inspections, and reports, with role-based access.</p>
           <p class="aside-note"><strong>PermitFlow 2.0</strong> is in progress: a multi-tenant SaaS rebuild on Next.js, TypeScript, and Supabase.</p>
           <p class="stack">React · Node/Express · PostgreSQL · Prisma · JWT · Docker · Jest/Supertest · Render</p>
-          <p class="links"><a data-link="projects.permitflow.demo">Live ↗</a><a data-link="projects.permitflow.code">Code ↗</a></p>
+          <p class="links"><a data-link="projects.permitflow.demo">Live ↗</a><a data-link="projects.permitflow.code">Code ↗</a><a data-link="projects.permitflow.code2">2.0 code ↗</a></p>
         </article>
 
         <article class="proj">
@@ -655,9 +674,63 @@
           <h3>GreenBite</h3>
           <p>Recipe app: search by ingredient, save favorites to a cookbook, and export a PDF grocery list. Later rebuilt in React + Tailwind.</p>
           <p class="stack">Spoonacular API · React · Tailwind</p>
-          <p class="links"><a data-link="projects.greenbite.demo">Live ↗</a><a data-link="projects.greenbite.code">Code ↗</a></p>
+          <p class="links"><a data-link="projects.greenbite.demo">Live (original version) ↗</a><a data-link="projects.greenbite.code">Code ↗</a></p>
         </article>
 
+      </section>
+
+      <!-- CLINICRECALL CASE STUDY -->
+      <section class="sheet" id="clinicrecall" data-style="paper" data-wide hidden>
+        <p class="eyebrow">case study</p>
+        <h2 id="h-clinicrecall" tabindex="-1">How I built ClinicRecall</h2>
+        <p class="lede">Patients forget their annual visits, and clinics lose track of who is due. ClinicRecall finds them, emails them, and follows each one through to a completed visit.</p>
+        <p class="links"><a data-link="projects.clinicrecall.demo">Live demo ↗</a><a data-link="projects.clinicrecall.code">Code ↗</a><a href="#projects" data-open="projects">← All projects</a></p>
+
+        <h3 class="sub">What it looks like</h3>
+        <div class="shots" tabindex="0" role="region" aria-label="ClinicRecall screenshots, scroll sideways">
+          <figure><a href="shots/clinicrecall-import.jpg" target="_blank" rel="noopener"><img src="shots/clinicrecall-import.jpg" width="1280" height="640" loading="lazy" alt="Import preview: 327 records found, 320 ready, 7 skipped with a reason for each"></a><figcaption><b>1. Import.</b> Preview a messy CSV before anything is saved. Every skipped row says why.</figcaption></figure>
+          <figure><a href="shots/clinicrecall-patient.jpg" target="_blank" rel="noopener"><img src="shots/clinicrecall-patient.jpg" width="1280" height="640" loading="lazy" alt="A patient drawer showing 24 days overdue, contact details, actions, and reminder history"></a><figcaption><b>2. Follow up.</b> See who is overdue, what was sent, and what to do next.</figcaption></figure>
+          <figure><a href="shots/clinicrecall-reminders.jpg" target="_blank" rel="noopener"><img src="shots/clinicrecall-reminders.jpg" width="1280" height="640" loading="lazy" alt="Reminders page with delivery numbers, four reminder toggles, and an email preview"></a><figcaption><b>3. Remind.</b> Four reminders around each due date, each with its own switch.</figcaption></figure>
+          <figure><a href="shots/clinicrecall-dashboard.jpg" target="_blank" rel="noopener"><img src="shots/clinicrecall-dashboard.jpg" width="1280" height="640" loading="lazy" alt="Dashboard with patient totals, overdue count, reminders sent, and estimated revenue recovered"></a><figcaption><b>4. Track.</b> The dashboard shows what still needs attention.</figcaption></figure>
+        </div>
+        <p class="shots-hint">Scroll sideways for more. Every patient shown is synthetic.</p>
+
+        <h3 class="sub">How it fits together</h3>
+        <div class="arch">
+          <div class="a-box"><strong>Browser</strong><span>Next.js + TypeScript, on Vercel</span></div>
+          <p class="a-arrow">signed login token (JWT)</p>
+          <div class="a-box a-api"><strong>API</strong><span>FastAPI, on Render</span>
+            <ol>
+              <li><b>Routers</b> check the request</li>
+              <li><b>Services</b> hold the business rules</li>
+              <li><b>Repositories</b> run the queries</li>
+            </ol>
+          </div>
+          <p class="a-arrow">every query limited to one clinic</p>
+          <div class="a-box"><strong>PostgreSQL</strong><span>Supabase, with row-level security</span></div>
+          <p class="a-side"><b>Reminder job:</b> uses the same services, then hands each email to a swappable provider. The demo uses a mock one, so no real email goes out.</p>
+        </div>
+
+        <h3 class="sub">The hard part: never email someone twice</h3>
+        <p>If the reminder job runs twice at once, asking “did I already send this?” isn't enough. Both runs can read “no” and both send. So the database decides:</p>
+        <ol class="steps">
+          <li><b>Record first.</b> Insert a row for this patient, rule, and due date before sending anything.</li>
+          <li><b>Let Postgres pick a winner.</b> A unique constraint on those three rejects the second run's insert.</li>
+          <li><b>Contain the failure.</b> The insert sits in a SAVEPOINT, so one duplicate is skipped without aborting the rest of the run.</li>
+          <li><b>Then send.</b> The email goes out only if the insert worked.</li>
+        </ol>
+        <p class="aside-note"><strong>The trade-off:</strong> a crash at the wrong moment can leave a reminder recorded but unsent. That's visible and fixable. A duplicate email isn't.</p>
+
+        <h3 class="sub">Decisions I made</h3>
+        <dl class="decisions">
+          <div><dt>Clinic ID is a required argument</dt><dd>Repository methods take it first, so forgetting it is an error instead of a silent data leak. A test checks every method, and it caught a real gap the first time it ran.</dd></div>
+          <div><dt>Row-level security is the backup</dt><dd>The API connects as the table owner, which bypasses those policies. They protect against access that doesn't go through my code.</dd></div>
+          <div><dt>Plain synchronous database code</dt><dd>Async would add ways to go wrong for speed a single clinic doesn't need.</dd></div>
+          <div><dt>Different errors for different failures</dt><dd>A bad login token returns 401. An unreachable auth server returns 503, so nobody is told to re-enter a password that was fine.</dd></div>
+        </dl>
+
+        <h3 class="sub">How I know it works</h3>
+        <p>576 backend tests, a 13-step Playwright walkthrough of the whole demo, and an automated accessibility check, all behind one CI command. It is a demo project and is <em>not</em> HIPAA compliant.</p>
       </section>
 
       <!-- 30-SECOND VERSION (for recruiters) -->
@@ -667,9 +740,9 @@
         <p class="lede">Software engineer in Seattle, WA: backend, full-stack, and cloud.</p>
         <p class="tldr-status"><span class="dot" aria-hidden="true"></span>Looking for entry-level backend, full-stack, or cloud engineering roles</p>
         <dl class="facts tldr">
-          <div><dt>Education</dt><dd>B.S. Software Engineering, WGU, 2026 · GPA 3.79</dd></div>
+          <div><dt>Education</dt><dd>B.S. Software Engineering, WGU, 2026</dd></div>
           <div><dt>Core stack</dt><dd>Python · FastAPI · TypeScript · React · Next.js · Node · PostgreSQL · Docker · AWS</dd></div>
-          <div><dt>Featured</dt><dd><strong>ClinicRecall</strong>: multi-tenant patient-recall SaaS with Postgres row-level security and 576 backend tests. <a data-link="projects.clinicrecall.demo">Live demo ↗</a></dd></div>
+          <div><dt>Featured</dt><dd><strong>ClinicRecall</strong>: multi-tenant patient-recall SaaS with Postgres row-level security and 576 backend tests. <a href="#clinicrecall" data-open="clinicrecall">How I built it →</a> <a data-link="projects.clinicrecall.demo">Live demo ↗</a></dd></div>
           <div><dt>Certs</dt><dd>AWS Cloud Practitioner · ITIL · CompTIA Project+ · Google IT Support</dd></div>
           <div><dt>Also</dt><dd>Owner, Chaiwala of London (Kelowna, BC)</dd></div>
         </dl>
@@ -706,8 +779,16 @@
         </ul>
         <h3 class="sub">Before that</h3>
         <ul class="ledger">
-          <li><div class="l-top"><strong>Customer Service Specialist (Lead)</strong><span class="l-when">Jun 2021 – May 2022</span></div><p class="l-org">Dick's Sporting Goods</p></li>
-          <li><div class="l-top"><strong>Shift Learning Ambassador</strong><span class="l-when">May 2019 – Mar 2021</span></div><p class="l-org">Amazon Delivery Warehouse</p></li>
+          <li>
+            <div class="l-top"><strong>Store Manager</strong><span class="l-when">May 2022 – Aug 2023</span></div>
+            <p class="l-org">Dick's Sporting Goods · Bellevue, WA</p>
+            <ul class="notes"><li>Led daily store operations, supervised associates, and resolved customer escalations</li><li>Supported sales, inventory, and merchandising</li><li>Trained team members on procedures, prioritization, and customer service</li></ul>
+          </li>
+          <li>
+            <div class="l-top"><strong>Delivery Station Learning Ambassador</strong><span class="l-when">May 2019 – Apr 2021</span></div>
+            <p class="l-org">Amazon · Renton, WA</p>
+            <ul class="notes"><li>Processed, scanned, sorted, and staged high-volume packages against productivity, accuracy, and safety targets</li></ul>
+          </li>
         </ul>
       </section>
 
@@ -716,15 +797,15 @@
         <p class="eyebrow">pinned to the cork board</p>
         <h2 id="h-skills" tabindex="-1">Skills</h2>
         <div class="board-bar">
-          <p class="board-count"><strong>30</strong> things pinned up<span class="hover-hint"> · hover to pick one up</span></p>
+          <p class="board-count"><strong>38</strong> things pinned up<span class="hover-hint"> · hover to pick one up</span></p>
           <button type="button" class="shake-btn" id="shake-board">shake the board</button>
         </div>
         <ul class="notes-grid" id="notes-grid">
           <li class="sn sn-1"><h3>Languages</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-python"/></svg>Python</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-java"/></svg>Java</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-typescript"/></svg>TypeScript</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-javascript"/></svg>JavaScript</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-sql"/></svg>SQL</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-c"/></svg>C</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-bash"/></svg>Bash</li></ul></li>
-          <li class="sn sn-2"><h3>Backend</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-fastapi"/></svg>FastAPI</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-node"/></svg>Node / Express</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-spring"/></svg>Spring Boot</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-rest"/></svg>REST APIs</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-postgres"/></svg>PostgreSQL</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-mongodb"/></svg>MongoDB</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-prisma"/></svg>Prisma</li></ul></li>
-          <li class="sn sn-3"><h3>Frontend</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-react"/></svg>React</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-next"/></svg>Next.js</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-angular"/></svg>Angular</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vue"/></svg>Vue</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-tailwind"/></svg>Tailwind</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-redux"/></svg>Redux</li></ul></li>
-          <li class="sn sn-4"><h3>Cloud &amp; DevOps</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-aws"/></svg>AWS</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-docker"/></svg>Docker</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-gha"/></svg>GitHub Actions</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vercel"/></svg>Vercel</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-render"/></svg>Render</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-supabase"/></svg>Supabase</li></ul></li>
-          <li class="sn sn-5"><h3>Testing</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-jest"/></svg>Jest</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-supertest"/></svg>Supertest</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-playwright"/></svg>Playwright</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-pytest"/></svg>pytest</li></ul></li>
+          <li class="sn sn-2"><h3>Backend</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-fastapi"/></svg>FastAPI</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-node"/></svg>Node / Express</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-spring"/></svg>Spring Boot</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-rest"/></svg>REST APIs</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-postgres"/></svg>PostgreSQL</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-mongodb"/></svg>MongoDB</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-prisma"/></svg>Prisma</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-sql"/></svg>SQLAlchemy</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-sql"/></svg>MySQL</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-firebase"/></svg>Firebase</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-jwt"/></svg>JWT</li></ul></li>
+          <li class="sn sn-3"><h3>Frontend</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-react"/></svg>React</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-next"/></svg>Next.js</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-angular"/></svg>Angular</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vue"/></svg>Vue</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-tailwind"/></svg>Tailwind</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-redux"/></svg>Redux</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-html"/></svg>HTML</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-css"/></svg>CSS</li></ul></li>
+          <li class="sn sn-4"><h3>Cloud &amp; DevOps</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-aws"/></svg>AWS</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-git"/></svg>Git</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-docker"/></svg>Docker</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-gha"/></svg>GitHub Actions</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-vercel"/></svg>Vercel</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-render"/></svg>Render</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-supabase"/></svg>Supabase</li></ul></li>
+          <li class="sn sn-5"><h3>Testing</h3><ul class="chips"><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-jest"/></svg>Jest</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-supertest"/></svg>Supertest</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-playwright"/></svg>Playwright</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-pytest"/></svg>pytest</li><li><svg class="ic" aria-hidden="true"><use href="icons.svg#i-postman"/></svg>Postman</li></ul></li>
         </ul>
       </section>
 
@@ -734,13 +815,13 @@
         <h2 id="h-education" tabindex="-1">Education &amp; certifications</h2>
         <div class="pennant" aria-hidden="true"><span class="p-big">WGU</span><span class="p-small">night owl · class of 2026</span></div>
         <div class="frames">
-          <div class="frame big"><p class="f-title">B.S. Software Engineering</p><p class="f-org">Western Governors University</p><p class="f-meta">2026 · GPA 3.79</p></div>
-          <div class="frame"><p class="f-title">AAS-T, Computing / Software Development</p><p class="f-org">Lake Washington Technical College</p><p class="f-meta">2023</p></div>
+          <div class="frame big"><p class="f-title">B.S. Software Engineering</p><p class="f-org">Western Governors University</p><p class="f-meta">2024 – 2026</p></div>
+          <div class="frame"><p class="f-title">Associate of Applied Science – Transfer</p><p class="f-org">Lake Washington Institute of Technology</p><p class="f-org">Minor in Computing and Software Development</p><p class="f-meta">2021 – 2023</p></div>
           <div class="frame"><p class="f-title">Full-stack web development</p><p class="f-org">Flatiron School</p><p class="f-meta">2022</p></div>
         </div>
         <h3 class="sub">Certifications</h3>
         <ul class="certs">
-          <li>AWS Cloud Practitioner</li><li>ITIL</li><li>CompTIA Project+</li><li>Google IT Support</li>
+          <li>AWS Cloud Practitioner <span class="c-when">Jan 2026</span></li><li>ITIL Foundation <span class="c-when">Dec 2025</span></li><li>CompTIA Project+ <span class="c-when">Sep 2025</span></li><li>Google IT Support <span class="c-when">Sep 2023</span></li>
         </ul>
       </section>
 
@@ -751,9 +832,9 @@
         <p class="lede">What I'm building right now:</p>
         <ul class="now-list">
           <li>Rebuilding <strong>PermitFlow</strong> as a real multi-tenant SaaS</li>
-          <li>Building <strong>Summit</strong>, a focus app with themed solo sessions and live group rooms</li>
+          <li>Building <strong>Summit</strong>, a focus app with themed solo sessions and live group rooms <a data-link="projects.summit.code">Code ↗</a></li>
           <li>Building a quote and job-tracking tool for contractors</li>
-          <li class="seeking">Looking for entry-level backend, full-stack, or cloud engineering roles. <button type="button" class="text-btn" data-flip>Flip the sign →</button></li>
+          <li class="seeking">Looking for entry-level backend, full-stack, or cloud engineering roles. <a href="#contact" data-open="contact">Say hi →</a></li>
         </ul>
       </section>
 
@@ -790,14 +871,6 @@
 
     </div>
   </aside>
-</div>
-
-<!-- note that slides in when the sign flips to OPEN TO WORK -->
-<div class="open-note" id="open-note" role="status" aria-live="polite">
-  <button type="button" class="note-x" aria-label="Dismiss note">✕</button>
-  <p class="note-title">We're open.</p>
-  <p>Looking for entry-level backend, full-stack, or cloud roles.</p>
-  <p class="note-links"><a data-link="resume">Résumé ↗</a><a href="#contact" data-open="contact">Say hi →</a></p>
 </div>
 
 <script src="main.js"></script>
