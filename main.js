@@ -9,7 +9,7 @@ const CONFIG = {
   resume: "Ikmann_Bhullar_Resume.pdf",
   projects: {
     clinicrecall: { demo: "https://clinicrecall-2-web.vercel.app", code: "https://github.com/IkmannBhullar/clinicrecall-2" },
-    prepsense:    { demo: "https://demoprepsense.vercel.app", code: "[LINK]" }, // repo is private
+    prepsense:    { demo: "https://demoprepsense.vercel.app", code: "https://github.com/IkmannBhullar/prepsense" },
     permitflow:   { demo: "[LINK]", code: "[LINK]", code2: "https://github.com/IkmannBhullar/permitflow" },
     swapspot:     { demo: "[LINK]", code: "[LINK]" },
     litemusic:    { demo: "[LINK]", code: "https://github.com/IkmannBhullar/Lite-Music" },
