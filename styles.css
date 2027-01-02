@@ -482,6 +482,7 @@ a.is-placeholder { opacity: .55; text-decoration-style: dashed; cursor: not-allo
     -webkit-mask: var(--zig-top) top left / 14px 10px repeat-x, linear-gradient(#000 0 0) 0 10px / 100% 100% no-repeat;
             mask: var(--zig-top) top left / 14px 10px repeat-x, linear-gradient(#000 0 0) 0 10px / 100% 100% no-repeat;
   }
+  .panel[data-wide], .panel[data-style="cork"] { width: 100%; }
   .panel-top { justify-content: space-between; align-items: center; padding: 16px 14px 0 18px; }
   .grab { display: block; width: 44px; height: 5px; border-radius: 3px; background: rgba(233, 228, 218, .3); margin-left: calc(50% - 22px); }
   .panel-body { padding: 4px 22px 40px; }
