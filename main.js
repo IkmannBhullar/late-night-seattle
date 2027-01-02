@@ -9,6 +9,7 @@ const CONFIG = {
   resume: "Ikmann_Bhullar_Resume.pdf",
   projects: {
     clinicrecall: { demo: "https://clinicrecall-2-web.vercel.app", code: "https://github.com/IkmannBhullar/clinicrecall-2" },
+    prepsense:    { demo: "https://demoprepsense.vercel.app", code: "[LINK]" }, // repo is private
     permitflow:   { demo: "[LINK]", code: "[LINK]", code2: "https://github.com/IkmannBhullar/permitflow" },
     swapspot:     { demo: "[LINK]", code: "[LINK]" },
     litemusic:    { demo: "[LINK]", code: "https://github.com/IkmannBhullar/Lite-Music" },
@@ -158,11 +159,14 @@ const CONFIG = {
   let lastTrigger = null;
   let currentId = null;
 
+  const pauseVideos = () => $$("video", panel).forEach((v) => v.pause());
+
   function openPanel(id, trigger) {
     const sec = document.getElementById(id);
     if (!sec || !sec.classList.contains("sheet")) return;
     // when one panel opens another, still return focus to whatever opened the first
     if (!root.classList.contains("is-open")) lastTrigger = trigger || document.activeElement;
+    pauseVideos();
     $$(".sheet", panel).forEach((s) => (s.hidden = s !== sec));
     panel.dataset.style = sec.dataset.style || "paper";
     panel.toggleAttribute("data-wide", sec.hasAttribute("data-wide"));
@@ -179,6 +183,7 @@ const CONFIG = {
 
   function closePanel() {
     if (!root.classList.contains("is-open")) return;
+    pauseVideos();
     root.classList.remove("is-open");
     app.inert = false;
     document.documentElement.style.overflow = "";
@@ -211,7 +216,7 @@ const CONFIG = {
   }
 
   function trapFocus(e) {
-    const f = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', panel).filter((n) => n.offsetParent !== null || n === document.activeElement);
+    const f = $$('a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])', panel).filter((n) => n.offsetParent !== null || n === document.activeElement);
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }

@@ -648,6 +648,21 @@
           <p class="links"><a href="#clinicrecall" data-open="clinicrecall">How I built it →</a><a data-link="projects.clinicrecall.demo">Live demo ↗</a><a data-link="projects.clinicrecall.code">Code ↗</a></p>
         </article>
 
+        <article class="proj featured">
+          <span class="stamp">fresh batch</span>
+          <h3>PrepSense</h3>
+          <a class="hero-shot" href="#prepsense" data-open="prepsense"><img src="shots/prepsense-dashboard.jpg" width="1280" height="640" loading="lazy" alt="PrepSense dashboard: 364 servings to prepare today and a seven-day demand forecast"></a>
+          <p>Demand forecasting and prep planning for restaurants. It turns past sales into a daily prep plan, and shows how every number was calculated.</p>
+          <ul class="notes">
+            <li>Explainable forecasts, checked against simply copying last week</li>
+            <li>Live prep checklist that survives bad kitchen Wi-Fi</li>
+            <li>505 backend, 151 frontend, and 18 browser tests</li>
+            <li>Demo opens in one click with synthetic data, no account needed</li>
+          </ul>
+          <p class="stack">Python 3.12 · FastAPI · SQLAlchemy · Pandas · React 19 · TypeScript · Vite · Tailwind v4 · PostgreSQL · Docker · GitHub Actions</p>
+          <p class="links"><a href="#prepsense" data-open="prepsense">How I built it →</a><a data-link="projects.prepsense.demo">Live demo ↗</a><a data-link="projects.prepsense.code">Code ↗</a></p>
+        </article>
+
         <article class="proj">
           <h3>PermitFlow</h3>
           <p>Permit and compliance manager for contractors, built as my WGU capstone. Projects, permits, inspections, and reports, with role-based access.</p>
@@ -733,6 +748,65 @@
         <p>576 backend tests, a 13-step Playwright walkthrough of the whole demo, and an automated accessibility check, all behind one CI command. It is a demo project and is <em>not</em> HIPAA compliant.</p>
       </section>
 
+      <!-- PREPSENSE CASE STUDY -->
+      <section class="sheet" id="prepsense" data-style="paper" data-wide hidden>
+        <p class="eyebrow">case study</p>
+        <h2 id="h-prepsense" tabindex="-1">How I built PrepSense</h2>
+        <p class="lede">Every morning a restaurant decides how much to prepare. Too much gets thrown away, too little sells out. PrepSense turns past sales into a prep plan and shows how it got each number.</p>
+        <p class="links"><a data-link="projects.prepsense.demo">Live demo ↗</a><a data-link="projects.prepsense.code">Code ↗</a><a href="#projects" data-open="projects">← All projects</a></p>
+
+        <h3 class="sub">The one-minute tour</h3>
+        <video class="tour" controls playsinline preload="none" width="1280" height="720" poster="shots/prepsense-tour-poster.jpg" aria-label="One-minute captioned tour of PrepSense, no sound"><source src="shots/prepsense-tour.mp4" type="video/mp4"></video>
+        <p class="shots-hint">No sound needed. The restaurant, people, and numbers are made up.</p>
+
+        <h3 class="sub">No black box</h3>
+        <p>A cook won't trust a number nobody can explain. So the forecast is a weighted average, not a mystery model, and the app shows every step. Here is one plan from the demo:</p>
+        <ol class="steps">
+          <li><b>Look back.</b> Take the last six usable Thursdays. The newest counts six times, the oldest once: <b>100.95</b> cups.</li>
+          <li><b>Add a buffer.</b> 5% extra to be safe: <b>106</b>.</li>
+          <li><b>Subtract what's ready.</b> 12 cups are already made: <b>94</b> to go.</li>
+          <li><b>Round up to whole batches.</b> Batches of 10: make <b>100</b>.</li>
+        </ol>
+        <p><a class="hero-shot" href="shots/prepsense-plan.jpg" target="_blank" rel="noopener"><img src="shots/prepsense-plan.jpg" width="1280" height="860" loading="lazy" alt="Prep plan for Karak Chai showing six past Thursdays, their weights, the days left out, and the buffer"></a></p>
+        <p>Sold-out days are left out, because they show what was available, not what people wanted.</p>
+
+        <h3 class="sub">How it fits together</h3>
+        <div class="arch">
+          <div class="a-box"><strong>Browser</strong><span>React + TypeScript, on Vercel</span></div>
+          <p class="a-arrow">secure session cookie</p>
+          <div class="a-box a-api"><strong>API</strong><span>FastAPI, on Vercel</span>
+            <ol>
+              <li><b>Routes</b> check who is asking and their role</li>
+              <li><b>Services</b> hold the business rules</li>
+              <li><b>Forecasting</b> is pure math: no database, no clock</li>
+              <li><b>Repositories</b> run the queries for one restaurant</li>
+            </ol>
+          </div>
+          <p class="a-arrow">sales, plans, stock, waste</p>
+          <div class="a-box"><strong>PostgreSQL</strong><span>on Neon</span></div>
+        </div>
+
+        <h3 class="sub">The hard part: 100 requests froze everything</h3>
+        <p>In testing, 100 requests at once locked up the API for 30 seconds, and 40 of them failed.</p>
+        <ol class="steps">
+          <li><b>The cause.</b> Each request needs a worker thread twice and holds a database connection in between. Every thread was waiting for a connection, while the requests with connections waited for a thread.</li>
+          <li><b>The fix.</b> A waiting line lets in only as many requests as there are connections. The rest wait their turn.</li>
+          <li><b>The detail.</b> Health checks skip the line, so a busy API isn't restarted just for being busy.</li>
+        </ol>
+
+        <h3 class="sub">Decisions I made</h3>
+        <dl class="decisions">
+          <div><dt>A tap can be sent twice and still count once</dt><dd>Kitchens have bad Wi-Fi. Each tap carries its own ID, so the browser can safely retry without adding a batch twice.</dd></div>
+          <div><dt>The forecast can't peek at the future</dt><dd>It drops anything dated on or after the day it's made, even if other code passes it in. That keeps accuracy tests honest.</dd></div>
+          <div><dt>Sessions instead of tokens in the browser</dt><dd>Removing an employee takes effect right away. The cost is one extra database lookup per request.</dd></div>
+          <div><dt>Checking every 30 seconds, not WebSockets</dt><dd>A kitchen doesn't need it faster, and it's much simpler to run.</dd></div>
+        </dl>
+
+        <h3 class="sub">How I know it works</h3>
+        <p>505 backend tests, 151 frontend tests, and 18 browser tests that cover whole journeys, including taps without Wi-Fi.</p>
+        <p class="aside-note"><strong>What's not proven yet:</strong> no restaurant uses it, and the forecast has only run on made-up sales.</p>
+      </section>
+
       <!-- 30-SECOND VERSION (for recruiters) -->
       <section class="sheet" id="tldr" data-style="paper" hidden>
         <p class="eyebrow">the 30-second version</p>
@@ -743,6 +817,7 @@
           <div><dt>Education</dt><dd>B.S. Software Engineering, WGU, 2026</dd></div>
           <div><dt>Core stack</dt><dd>Python · FastAPI · TypeScript · React · Next.js · Node · PostgreSQL · Docker · AWS</dd></div>
           <div><dt>Featured</dt><dd><strong>ClinicRecall</strong>: multi-tenant patient-recall SaaS with Postgres row-level security and 576 backend tests. <a href="#clinicrecall" data-open="clinicrecall">How I built it →</a> <a data-link="projects.clinicrecall.demo">Live demo ↗</a></dd></div>
+          <div><dt>Newest</dt><dd><strong>PrepSense</strong>: demand forecasting and prep planning for restaurants, with every number explained. <a href="#prepsense" data-open="prepsense">How I built it →</a> <a data-link="projects.prepsense.demo">Live demo ↗</a></dd></div>
           <div><dt>Certs</dt><dd>AWS Cloud Practitioner · ITIL · CompTIA Project+ · Google IT Support</dd></div>
           <div><dt>Also</dt><dd>Owner, Chaiwala of London (Kelowna, BC)</dd></div>
         </dl>
